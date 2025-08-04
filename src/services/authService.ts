@@ -2,9 +2,9 @@ import type { User } from "@/types/auth";
 
 export const mockUser: User = {
 	id: "mock-user-123",
-	name: "Admin User",
-	email: "admin@example.com",
-	role: "admin",
+	name: "Insurer User",
+	email: "insurer@example.com",
+	role: "insurer",
 };
 
 export const fetchUser = () => {
@@ -15,16 +15,20 @@ export const fetchUser = () => {
 	});
 };
 
-export interface LoginCredentials {
-	username: string;
-	password: string;
-}
+import type { LoginCredentials } from "@/types/auth";
 
 export const loginUser = (userData: LoginCredentials) => {
 	return new Promise<User>((resolve, reject) => {
 		setTimeout(() => {
-			if (userData.username === "admin" && userData.password === "password") {
-				resolve({ ...mockUser, name: userData.username });
+			if (
+				userData.email === "admin@example.com" &&
+				userData.password === "password"
+			) {
+				resolve({
+					...mockUser,
+					name: userData.email || "Admin",
+					role: "admin",
+				});
 			} else {
 				reject(new Error("Invalid credentials"));
 			}

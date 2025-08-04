@@ -1,47 +1,48 @@
 import type { ReactNode } from "react";
-import type { ValidRole } from "./roles";
+import UserManagementPage from "@/pages/admin/UserManagementPage";
+import InsurerClaim from "@/pages/insurer/InsurerClaim";
+import InsurerPolicies from "@/pages/insurer/InsurerPolicies";
+import InsurerProducts from "@/pages/insurer/InsurerProducts";
+import InsurerQuotations from "@/pages/insurer/InsurerQuotations";
+import SettingsPage from "@/pages/settings";
 
-import AdminPolicies from "@/pages/admin/AdminPolicies";
-import AdminProducts from "@/pages/admin/AdminProducts";
-import AdminQuotations from "@/pages/admin/AdminQuotations";
-import QuotationDetailsPage from "@/pages/admin/quotations/[id]";
+export const VALID_ROLES = ["admin", "customer", "insurer"] as const;
+export type ValidRole = (typeof VALID_ROLES)[number];
 
 interface RouteConfig {
-	path: string;
-	element: ReactNode;
-	isIndex?: boolean;
+  path: string;
+  element: ReactNode;
+  isIndex?: boolean;
 }
 
 export const roleSpecificRoutes: Record<ValidRole, RouteConfig[]> = {
-	admin: [
-		// Define admin routes here. Example:
-		// { path: "dashboard", element: <AdminDashboardPage />, isIndex: true },
-		{ path: "products", element: <AdminProducts /> },
-		{ path: "quotation-requests", element: <AdminQuotations /> },
-		{ path: "policies", element: <AdminPolicies /> },
-		{
-			path: "quotation-requests/:id",
-			element: <QuotationDetailsPage />,
-			isIndex: false,
-		},
-	],
-	customer: [
-		// Define customer routes here. Example:
-		// { path: "profile", element: <CustomerProfilePage />, isIndex: true },
-	],
-	insurer: [
-		// Define insurer routes here. Example:
-		// { path: "home", element: <InsurerHome />, isIndex: true },
-		// { path: "listings", element: <InsurerListings /> },
-	],
+  insurer: [
+    // Define admin routes here. Example:
+    // { path: "dashboard", element: <AdminDashboardPage />, isIndex: true },
+    { path: "products", element: <InsurerProducts />, isIndex: true },
+    {
+      path: "quotation-requests",
+      element: <InsurerQuotations />,
+    },
+    { path: "claims", element: <InsurerClaim /> },
+    { path: "policies", element: <InsurerPolicies /> },
+    { path: "settings", element: <SettingsPage /> },
+  ],
+  customer: [],
+  admin: [
+    // Define insurer routes here. Example:
+    // { path: "home", element: <AdminHome />, isIndex: true },
+    // { path: "listings", element: <AdminUserManagement /> },
+    { path: "users", element: <UserManagementPage />, isIndex: true },
+  ],
 };
 
 export const defaultRoleRedirects: Record<ValidRole, string> = {
-	admin: "/admin", // Adjusted to match a potential "home" path for admin
-	customer: "/customer/home", // Adjusted to match a potential "home" path for customer
-	insurer: "/insurer/home",
+  admin: "/admin/users", // Adjusted to redirect to the user management page
+  customer: "/customer", // Adjusted to match a potential "home" path for customer
+  insurer: "/insurer",
 };
 
 // This can be dynamic based on logged-in user's role in a real app
 // For now, defaulting to insurer. You might want to change this or handle it based on auth context.
-export const defaultAppRedirect = defaultRoleRedirects.admin;
+export const defaultAppRedirect = defaultRoleRedirects.insurer;

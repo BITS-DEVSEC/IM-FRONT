@@ -1,10 +1,4 @@
-import {
-	Building2,
-	Columns,
-	LogOut,
-	Settings,
-	ShieldCheck,
-} from "lucide-react";
+import { Columns, LogOut, Settings, ShieldCheck, Users, FileText } from "lucide-react";
 
 export type NavItem = {
 	link: string;
@@ -19,23 +13,29 @@ export type NavItemGroup = {
 };
 
 export const navigationData: Record<string, NavItemGroup[]> = {
-	admin: [
+	insurer: [
 		{
 			title: "MANAGEMENT",
 			items: [
-				{ link: "/admin/products", label: "Products", icon: Columns },
+				{ link: "/insurer/products", label: "Products", icon: Columns },
 				{
-					link: "/admin/quotation-requests",
+					link: "/insurer/quotation-requests",
 					label: "Quotations",
 					icon: ShieldCheck,
 				},
-				{ link: "/admin/policies", label: "Policies", icon: Building2 },
+				{ link: "/insurer/claims", label: "Claims", icon: FileText },
 			],
+		},
+	],
+	admin: [
+		{
+			title: "ADMINISTRATION",
+			items: [{ link: "/admin/users", label: "User Management", icon: Users }],
 		},
 	],
 };
 
 export const footerNavigation = [
-	{ link: "/settings", label: "Settings", icon: Settings },
+	{ link: "/:role/settings", label: "Settings", icon: Settings },
 	{ link: "/logout", label: "Logout", icon: LogOut },
 ];
